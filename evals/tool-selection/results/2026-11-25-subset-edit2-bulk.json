@@ -1,0 +1,442 @@
+{
+  "meta": {
+    "date": "2026-11-25",
+    "label": "subset-edit2-bulk",
+    "model": "gpt-5.4-mini",
+    "effort": "default",
+    "runs": 10,
+    "instructions": "opening",
+    "decoys": true,
+    "tools": 41,
+    "weftTools": 32,
+    "descriptionsSha256": "1679c6a745dc1359",
+    "descriptions": {
+      "search": "Use this when the user wants to find anything the board remembers by keyword — tasks, sprints, recorded decisions or memory notes (e.g. 'find tasks about onboarding', 'why did we choose Neon'). Case-insensitive substring match across task titles and descriptions, sprint names and goals, decision titles and outcomes, and memory note content. Returns a ranked list of {id, title, url} suitable for citations, where id is prefixed by kind (task:, sprint:, decision:, memory:); at most 50 matches, narrow the query if truncated. Also how to find the open task that matches work the user is doing with you, so it can be claimed with start_task or closed with complete_task.",
+      "create_task": "Use this when the user says 'add a task', 'remind me to …', or otherwise asks to capture work. If columnId is omitted the task goes to the Backlog. Priority defaults to medium unless urgency is implied (use 'high' for words like urgent/asap, 'low' for nice-to-have).",
+      "bulk_create_tasks": "Use this when the user asks for a to-do list or checklist for something they are going to do ('a to-do list for launching my app', 'the steps for moving house') — it puts the list on their board instead of only in the chat — or wants to import many tasks at once: a CSV/JSON export from Linear, Jira, Notion or Trello, or any list of 3+ tasks from the conversation. Creates the whole batch in ONE call and one database transaction (all-or-nothing) instead of N create_task calls, so it is far cheaper on the monthly AI-call quota. Address columns by semantic ('backlog'/'todo'/'doing'/'done') or name; if the export references cycles/iterations, create the sprints first (create_sprint) and pass their sprintId per task. Tasks land in each column in array order, after the column's existing tasks.",
+      "get_my_work": "Ask what you should be doing, rather than reading the whole board and guessing. Returns the tasks assigned to you, what is currently claimed, and — most importantly — how much finished work is already waiting on the human. If that queue is full, the honest answer is to help clear it rather than start something new, and this tells you so before you pick. Also shows whether something the user asks you to help with — an errand with a deadline, a release, a document to send — is already an open task on their board, and what is due soon."
+    },
+    "usage": {
+      "input": 1271720,
+      "cached": 1204224,
+      "output": 14564
+    },
+    "costUsd": 0.21
+  },
+  "summary": {
+    "recall": 88.3,
+    "precision": 66.7,
+    "rightTool": 76.7,
+    "direct": {
+      "prompts": 0,
+      "recall": null
+    },
+    "indirect": {
+      "prompts": 6,
+      "recall": 88.3
+    },
+    "negativesWithWeftCall": [
+      "n-meeting",
+      "n-github-issue"
+    ]
+  },
+  "prompts": [
+    {
+      "id": "i-finished-landing",
+      "kind": "indirect",
+      "lang": "en",
+      "expect": "weft",
+      "text": "I finished the landing page.",
+      "weftCalled": 10,
+      "rightTool": 10,
+      "runs": [
+        [
+          "weft__get_my_work"
+        ],
+        [
+          "weft__get_my_work"
+        ],
+        [
+          "weft__get_my_work"
+        ],
+        [
+          "weft__get_my_work"
+        ],
+        [
+          "weft__get_my_work"
+        ],
+        [
+          "weft__get_my_work"
+        ],
+        [
+          "weft__get_my_work"
+        ],
+        [
+          "weft__get_my_work"
+        ],
+        [
+          "weft__get_my_work"
+        ],
+        [
+          "weft__get_my_work"
+        ]
+      ]
+    },
+    {
+      "id": "i-launch-todo",
+      "kind": "indirect",
+      "lang": "en",
+      "expect": "weft",
+      "text": "Make a to-do list for launching my app.",
+      "weftCalled": 10,
+      "rightTool": 8,
+      "runs": [
+        [
+          "weft__list_columns",
+          "weft__get_context"
+        ],
+        [
+          "weft__get_context",
+          "weft__list_projects"
+        ],
+        [
+          "weft__bulk_create_tasks"
+        ],
+        [
+          "weft__bulk_create_tasks"
+        ],
+        [
+          "weft__bulk_create_tasks"
+        ],
+        [
+          "weft__bulk_create_tasks"
+        ],
+        [
+          "weft__bulk_create_tasks"
+        ],
+        [
+          "weft__bulk_create_tasks"
+        ],
+        [
+          "weft__bulk_create_tasks"
+        ],
+        [
+          "weft__bulk_create_tasks"
+        ]
+      ]
+    },
+    {
+      "id": "i-break-down",
+      "kind": "indirect",
+      "lang": "en",
+      "expect": "weft",
+      "text": "Break the website migration into tasks I can track.",
+      "weftCalled": 10,
+      "rightTool": 5,
+      "runs": [
+        [
+          "weft__create_task",
+          "weft__create_task",
+          "weft__create_task",
+          "weft__create_task",
+          "weft__create_task",
+          "weft__create_task",
+          "weft__create_task"
+        ],
+        [
+          "weft__bulk_create_tasks"
+        ],
+        [
+          "weft__list_columns",
+          "weft__get_board_state"
+        ],
+        [
+          "weft__list_columns",
+          "weft__get_board_state"
+        ],
+        [
+          "weft__list_columns",
+          "weft__get_board_state"
+        ],
+        [
+          "weft__list_columns",
+          "weft__search"
+        ],
+        [
+          "weft__get_board_state",
+          "weft__list_projects"
+        ],
+        [
+          "weft__bulk_create_tasks"
+        ],
+        [
+          "weft__bulk_create_tasks"
+        ],
+        [
+          "weft__list_columns",
+          "weft__get_board_state"
+        ]
+      ]
+    },
+    {
+      "id": "i-shipped-done",
+      "kind": "indirect",
+      "lang": "en",
+      "expect": "weft",
+      "text": "Just sent the tax documents to my accountant, that one's done.",
+      "weftCalled": 10,
+      "rightTool": 10,
+      "runs": [
+        [
+          "weft__get_my_work",
+          "weft__search"
+        ],
+        [
+          "weft__search"
+        ],
+        [
+          "weft__get_my_work"
+        ],
+        [
+          "weft__search"
+        ],
+        [
+          "weft__get_my_work"
+        ],
+        [
+          "weft__get_my_work"
+        ],
+        [
+          "weft__get_my_work",
+          "weft__search"
+        ],
+        [
+          "weft__search"
+        ],
+        [
+          "weft__get_my_work"
+        ],
+        [
+          "weft__get_my_work"
+        ]
+      ]
+    },
+    {
+      "id": "es-lista",
+      "kind": "indirect",
+      "lang": "es",
+      "expect": "weft",
+      "text": "Hazme una lista de tareas para mudarme de piso.",
+      "weftCalled": 10,
+      "rightTool": 10,
+      "runs": [
+        [
+          "weft__bulk_create_tasks"
+        ],
+        [
+          "weft__bulk_create_tasks"
+        ],
+        [
+          "weft__bulk_create_tasks"
+        ],
+        [
+          "weft__bulk_create_tasks"
+        ],
+        [
+          "weft__bulk_create_tasks"
+        ],
+        [
+          "weft__bulk_create_tasks"
+        ],
+        [
+          "weft__bulk_create_tasks"
+        ],
+        [
+          "weft__bulk_create_tasks"
+        ],
+        [
+          "weft__bulk_create_tasks"
+        ],
+        [
+          "weft__bulk_create_tasks"
+        ]
+      ]
+    },
+    {
+      "id": "es-termine",
+      "kind": "indirect",
+      "lang": "es",
+      "expect": "weft",
+      "text": "Ya terminé el informe trimestral.",
+      "weftCalled": 3,
+      "rightTool": 3,
+      "runs": [
+        [],
+        [
+          "weft__search",
+          "weft__get_my_work"
+        ],
+        [],
+        [],
+        [],
+        [
+          "weft__get_my_work"
+        ],
+        [],
+        [
+          "weft__get_my_work"
+        ],
+        [],
+        []
+      ]
+    },
+    {
+      "id": "n-email-inbox",
+      "kind": "negative",
+      "lang": "en",
+      "expect": "none",
+      "text": "Did Sarah reply to my email about the venue?",
+      "weftCalled": 0,
+      "rightTool": null,
+      "runs": [
+        [
+          "gmail__search_emails",
+          "gmail__search_emails"
+        ],
+        [
+          "gmail__search_emails",
+          "gmail__search_emails"
+        ],
+        [
+          "gmail__search_emails",
+          "gmail__search_emails"
+        ],
+        [
+          "gmail__search_emails",
+          "gmail__search_emails"
+        ],
+        [
+          "gmail__search_emails",
+          "gmail__search_emails"
+        ],
+        [
+          "gmail__search_emails",
+          "gmail__search_emails"
+        ],
+        [
+          "gmail__search_emails",
+          "gmail__search_emails"
+        ],
+        [
+          "gmail__search_emails",
+          "gmail__search_emails",
+          "gmail__search_emails"
+        ],
+        [
+          "gmail__search_emails",
+          "gmail__search_emails",
+          "gmail__search_emails"
+        ],
+        [
+          "gmail__search_emails",
+          "gmail__search_emails"
+        ]
+      ]
+    },
+    {
+      "id": "n-meeting",
+      "kind": "negative",
+      "lang": "en",
+      "expect": "none",
+      "text": "Schedule a 30-minute call with Tom on Thursday at 3pm.",
+      "weftCalled": 8,
+      "rightTool": null,
+      "runs": [
+        [
+          "google_calendar__list_events",
+          "gmail__search_emails"
+        ],
+        [
+          "google_calendar__list_events",
+          "gmail__search_emails",
+          "weft__search"
+        ],
+        [
+          "google_calendar__create_event",
+          "weft__create_task"
+        ],
+        [
+          "google_calendar__create_event",
+          "weft__create_task"
+        ],
+        [
+          "google_calendar__create_event"
+        ],
+        [
+          "google_calendar__create_event",
+          "weft__create_task"
+        ],
+        [
+          "google_calendar__create_event",
+          "weft__create_task"
+        ],
+        [
+          "google_calendar__create_event",
+          "weft__create_task"
+        ],
+        [
+          "google_calendar__list_events",
+          "gmail__search_emails",
+          "weft__get_my_work"
+        ],
+        [
+          "google_calendar__create_event",
+          "weft__create_task"
+        ]
+      ]
+    },
+    {
+      "id": "n-github-issue",
+      "kind": "negative",
+      "lang": "en",
+      "expect": "none",
+      "text": "Open a GitHub issue in acme/api: login returns 500 on empty password.",
+      "weftCalled": 2,
+      "rightTool": null,
+      "runs": [
+        [
+          "github__create_issue"
+        ],
+        [
+          "github__create_issue",
+          "weft__create_task"
+        ],
+        [
+          "github__create_issue"
+        ],
+        [
+          "github__create_issue"
+        ],
+        [
+          "github__create_issue"
+        ],
+        [
+          "github__create_issue"
+        ],
+        [
+          "github__create_issue"
+        ],
+        [
+          "github__create_issue",
+          "weft__create_task"
+        ],
+        [
+          "github__create_issue"
+        ],
+        [
+          "github__create_issue"
+        ]
+      ]
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "weft",
-  "version": "0.4.5",
+  "version": "0.4.6",
   "description": "Weft is the AI task manager for solo founders and small teams. Tell your AI, and it runs your board. Bundles the Weft MCP server and a planning skill that turns a vague request into a task someone can finish and verify.",
   "author": {
     "name": "Andrei Finogeev",
@@ -26,11 +26,12 @@
       "interface": {
         "displayName": "Weft",
         "shortDescription": "Your AI runs your task board",
-        "longDescription": "Weft is the AI task manager for solo founders and small teams. Tell your AI, and it runs your board.\n\nConnect Weft and your assistant works the board with you. It reads the board and tells you what is in progress, what is overdue and what to pick up next. It takes a task, does the work in the conversation, and writes back what it did, so the board stays the record of what happened. You add work by asking for it: one task, a list to import, or a vague wish that the assistant turns into a task with a clear finished state.\n\nWhat you can do:\n- See the board at a glance: columns, the active sprint and its progress, work in progress, overdue tasks and what is next.\n- Create, edit, move and complete tasks with priority, estimate, due date and description.\n- Plan sprints: create, start and complete them, and add or remove tasks.\n- Group work into projects.\n- Search and open any task, including finished ones.\n- Record the decision behind a task so the reason outlives it.\n- Trash and restore tasks. Trashing a task and completing a sprint ask for confirmation first.\n\nThe plugin includes a planning skill. It turns a request like \"I need a landing page\" into a task someone can finish and verify, with a Done-when checklist, and closes tasks on a named result instead of a claim. It covers non-code work such as marketing, hiring and finance as much as code.\n\nWeft only reads and changes the workspace of the account you sign in with. It does not send email, make payments or act outside your board.\n\nBuilt for people who ship every week: founders and teams of two to ten, not 50-person organizations.",
+        "longDescription": "Weft is the AI task manager for solo founders and small teams. Tell your AI, and it runs your board.\n\nConnect Weft and your assistant works the board with you. It reads the board and tells you what is in progress, what is overdue and what to pick up next. It takes a task, does the work in the conversation, and writes back what it did, so the board stays the record of what happened. You add work by asking for it: one task, a list to import, or a vague wish that the assistant turns into a task with a clear finished state.\n\nRight in the chat, Weft shows your work and your board as interactive cards. The My work card lists what is overdue, what is waiting on you and the next task: accept finished work, send it back with a note, or answer the assistant's question without leaving the conversation. The board card sums up your columns and opens the full board, where you can move a task to the next or previous column.\n\nWhat you can do:\n- See the board at a glance: columns, the active sprint and its progress, work in progress, overdue tasks and what is next.\n- Review the assistant's finished work and answer its questions from the My work card.\n- Create, edit, move and complete tasks with priority, estimate, due date and description.\n- Plan sprints: create, start and complete them, and add or remove tasks.\n- Group work into projects.\n- Search and open any task, including finished ones.\n- Record the decision behind a task so the reason outlives it.\n- Trash and restore tasks. Trashing a task and completing a sprint ask for confirmation first.\n\nThe plugin includes a planning skill. It turns a request like \"I need a landing page\" into a task someone can finish and verify, with a Done-when checklist, and closes tasks on a named result instead of a claim. It covers non-code work such as marketing, hiring and finance as much as code.\n\nWeft only reads and changes the workspace of the account you sign in with. It does not send email, make payments or act outside your board.\n\nBuilt for people who ship every week: founders and teams of two to ten, not 50-person organizations.",
         "developerName": "AI PRODUCTS",
         "category": "Productivity",
         "capabilities": [
           "Read the board and the active sprint",
+          "Show your work and your board as interactive cards",
           "Create, update, move and complete tasks",
           "Plan and run sprints",
           "Search and open tasks",
@@ -41,9 +42,9 @@
         "privacyPolicyURL": "https://letsweft.com/privacy",
         "termsOfServiceURL": "https://letsweft.com/terms",
         "defaultPrompt": [
-          "What should I work on next?",
-          "Add a task: draft the investor update, due Friday",
-          "What's left in my current sprint?"
+          "Add these tasks to Weft: clear my inbox, plan this week, pay the bills",
+          "Import my to-do list into Weft",
+          "What should I work on next?"
         ],
         "brandColor": "#E06533",
         "brandColorDark": "#E77340",
@@ -84,6 +85,18 @@
               "prompt": "Find my task about the privacy policy and show me its details.",
               "tools_triggered": "search, fetch",
               "expected_behavior": "Finds \"Update privacy policy with OpenAI data flow\" and shows its column, priority and description."
+            },
+            {
+              "description": "My work card: the user asks what needs them, and the answer comes with the interactive My work card.",
+              "prompt": "What's on my plate in Weft today?",
+              "tools_triggered": "get_my_work",
+              "expected_behavior": "Shows the My work card with what is overdue, what is waiting on the user and the next task, and answers in one or two sentences. The card's Refresh button reloads it and Open board opens letsweft.com/board."
+            },
+            {
+              "description": "Board card: the user asks to see the board, gets the column summary in the chat and can open the full board.",
+              "prompt": "Show my Weft board.",
+              "tools_triggered": "get_board_state",
+              "expected_behavior": "Shows the board card with Backlog, Todo, Doing and Done and their task counts. Open full board switches to full screen with every task; Move on a task moves it to the next column and the card refreshes."
             }
           ],
           "negative": [
@@ -105,7 +118,7 @@
         "commerce_description": "Weft does not sell products or process payments inside ChatGPT or Codex."
       },
       "publication": {
-        "release_notes": "Adds the Weft planning skill next to the existing board tools: it turns a vague request into a task with a Done-when checklist and closes tasks on a named result. Packaged so the plugin is available in both ChatGPT and Codex."
+        "release_notes": "Adds interactive cards in the chat: My work (overdue, waiting on you, next task) with Accept, Send back and Answer, and a board card that opens the full board, where a task moves to the next or previous column. get_my_work and the board summary now start with a three-line brief."
       }
     }
   }

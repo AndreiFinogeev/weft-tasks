@@ -76,6 +76,11 @@ without OAuth can use a personal access token (Settings → Access tokens).
 Per-client instructions: [letsweft.com/integrations](https://letsweft.com/integrations?utm_source=github-weft-tasks&utm_medium=repo&utm_campaign=evergreen).
 A free account takes a minute: [letsweft.com/sign-up](https://letsweft.com/sign-up?utm_source=github-weft-tasks&utm_medium=repo&utm_campaign=evergreen).
 
+In chat apps that show interactive cards (MCP Apps), the server also answers
+"what's on my plate?" and "show my board" with cards right in the conversation:
+your open work, and the board with a full-screen view. Terminal clients such as
+Claude Code get the same answers as text.
+
 Board mechanics — columns, sprints, projects, quota, trash — come from the MCP
 server itself, so this skill never restates them and cannot drift out of sync
 with them.
@@ -91,6 +96,7 @@ with them.
 | `.claude-plugin/plugin.json` | Plugin manifest — what `claude plugin install` reads |
 | `.claude-plugin/marketplace.json` | Makes this repo installable directly, with no separate marketplace |
 | `.mcp.json` | Ships the Weft MCP server with the plugin, in Claude Code's format |
+| `hooks/claude-code.json` | Claude Code only: a `SessionStart` hook on new sessions that asks Claude to open with a one-line look at your board (`get_my_work`). Skipped silently when Weft is not connected |
 | `skills/weft-tasks/SKILL.md` | The skill. Name and description are always in context; the body loads only when it triggers |
 | `skills/weft-tasks/mcp.json` | The Weft MCP server in Amp's skill format — `amp skill add` connects it with the skill |
 | `skills/weft-tasks/references/examples.md` | Loaded only if the agent opens it — worked non-code examples |
