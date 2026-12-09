@@ -9,53 +9,24 @@ a pricing change, a contractor, an errand — not only code.
 
 ## Install
 
-**Claude Code — one command each.** This repository is its own marketplace, so
-there is nothing to clone and no path to know:
+**Claude Code and Claude Cowork.** Install Weft from the plugin directory, or add
+this repository as a marketplace by following Claude Code's own guide:
+[Discover and install plugins](https://code.claude.com/docs/en/discover-plugins).
+In Claude Code 2.1.275 or later it is one line:
 
-```bash
-claude plugin marketplace add AndreiFinogeev/weft-tasks
-claude plugin install weft@weft
+```
+/plugin install weft --marketplace AndreiFinogeev/weft-tasks
 ```
 
 That installs both halves: the skill, and the Weft MCP server it writes to. On
 first use a browser window opens to sign in.
 
-**Cursor, Kiro, GitHub Copilot and Codex.** The repository is also an
-[Agent Plugins 1.0](https://agent-plugins.org) package (`plugin.json` and
-`mcp.json` at the root), the format those clients install from. Once the
-marketplace listings are live, install Weft from each client's plugin browser.
-Until then, the Copilot CLI can install it from this repository, which is its
-own marketplace there too:
-
-```bash
-copilot plugin marketplace add AndreiFinogeev/weft-tasks
-copilot plugin install weft@weft
-```
-
-Codex CLI, the same way:
-
-```bash
-codex plugin marketplace add AndreiFinogeev/weft-tasks
-codex plugin add weft@weft
-```
-
-**Amp** — one command installs the skill and its MCP server (Amp reads
-`skills/weft-tasks/mcp.json` and asks you to sign in to Weft on first use):
-
-```bash
-amp skill add AndreiFinogeev/weft-tasks
-```
-
-**Any other client that reads the [Agent Skill](https://agentskills.io) format**
-— Codex, Cursor, VS Code, Copilot, Goose, OpenCode, OpenHands, Kiro,
-Factory, Letta, Junie, Roo Code — point it at `skills/weft-tasks/` in this repo,
-or clone the whole thing into your skills directory:
-
-```bash
-git clone https://github.com/AndreiFinogeev/weft-tasks.git ~/.claude/skills/weft-tasks
-```
-
-Cloned that way the folder loads as a plugin too, MCP server included.
+**Cursor, Kiro, GitHub Copilot, Codex, Amp and other clients.** The repository is
+also an [Agent Plugins 1.0](https://agent-plugins.org) package (`plugin.json` and
+`mcp.json` at the root), and the skill alone lives in `skills/weft-tasks/` in the
+[Agent Skill](https://agentskills.io) format. Install it from each client's plugin
+browser, or follow the per-client steps at
+[letsweft.com/integrations](https://letsweft.com/integrations?utm_source=github-weft-tasks&utm_medium=repo&utm_campaign=evergreen).
 
 **There is nothing to invoke.** The agent reads the skill's description in every
 session (~316 tokens) and loads the rest only when it applies. Say "add a task
@@ -96,7 +67,6 @@ with them.
 | `.claude-plugin/plugin.json` | Plugin manifest — what `claude plugin install` reads |
 | `.claude-plugin/marketplace.json` | Makes this repo installable directly, with no separate marketplace |
 | `.mcp.json` | Ships the Weft MCP server with the plugin, in Claude Code's format |
-| `hooks/claude-code.json` | Claude Code only: a `SessionStart` hook on new sessions that asks Claude to open with a one-line look at your board (`get_my_work`). Skipped silently when Weft is not connected |
 | `skills/weft-tasks/SKILL.md` | The skill. Name and description are always in context; the body loads only when it triggers |
 | `skills/weft-tasks/mcp.json` | The Weft MCP server in Amp's skill format — `amp skill add` connects it with the skill |
 | `skills/weft-tasks/references/examples.md` | Loaded only if the agent opens it — worked non-code examples |
